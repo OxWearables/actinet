@@ -69,7 +69,7 @@ def test_read_csv_by_column_indices_and_pickle(tmp_path, monkeypatch):
     monkeypatch.setattr(
         actipy,
         "process",
-        lambda data, *args, **kwargs: (data, {"ResampleRate": 1}),
+        lambda data, *, sample_rate, **kwargs: (data, {"ResampleRate": sample_rate}),
     )
     loaded, info = actinet.read(
         csv,

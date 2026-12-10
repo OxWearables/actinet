@@ -51,7 +51,7 @@ def load_data(
 
     data, _ = actipy.process(
         data,
-        sample_rate,
+        sample_rate=sample_rate,
         verbose=False,
         lowpass_hz=lowpass_hz,
         resample_hz=resample_rate,
