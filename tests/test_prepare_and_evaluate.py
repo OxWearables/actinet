@@ -41,6 +41,7 @@ def test_load_data_reads_csv_and_parquet(tmp_path, monkeypatch):
     monkeypatch.setattr(prepare.actipy, "process", process)
     loaded = prepare.load_data(str(csv), sample_rate=1, resample_rate=1)
     assert loaded.shape == source.shape
+    assert process.call_args.kwargs["sample_rate"] == 1
     assert process.call_args.kwargs["resample_hz"] == 1
 
     parquet_data = source.copy()
